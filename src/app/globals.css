@@ -1,26 +1,139 @@
 @import "tailwindcss";
 
+/* ============================================
+   Yaanica — "The Butterfly Cabinet" palette
+   All 5 colors used as VISIBLE SURFACES.
+   Mobile-first throughout.
+   ============================================ */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --midnight:       #0D243B;
+  --midnight-lift:  #132D4A;
+  --blue-jeans:     #325978;
+  --blue-jeans-dim: #2A4B66;
+  --sky:            #A7CADF;
+  --sky-muted:      #8AB3CC;
+  --silver:         #B8C3C7;
+  --silver-dim:     #8A9499;
+  --cherry:         #730F1A;
+  --cherry-bright:  #8C1422;
+  --white:          #E8ECF0;
+
+  /* Theme Defaults (Midnight) */
+  --bg-primary: var(--midnight);
+  --bg-secondary: var(--midnight-lift);
+  --bg-header: rgba(13, 36, 59, 0.9);
+  --text-primary: var(--silver);
+  --text-secondary: #9FB0B5;
+  --border-primary: rgba(255, 255, 255, 0.05);
+  --border-light: rgba(255, 255, 255, 0.1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+[data-theme='silver'] {
+  --bg-primary: var(--silver);
+  --bg-secondary: var(--white);
+  --bg-header: rgba(184, 195, 199, 0.9);
+  --text-primary: var(--midnight);
+  --text-secondary: #243F56;
+  --border-primary: rgba(13, 36, 59, 0.1);
+  --border-light: rgba(13, 36, 59, 0.2);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@theme {
+  --color-midnight: var(--midnight);
+  --color-midnight-lift: var(--midnight-lift);
+  --color-blue-jeans: var(--blue-jeans);
+  --color-blue-jeans-dim: var(--blue-jeans-dim);
+  --color-sky: var(--sky);
+  --color-sky-muted: var(--sky-muted);
+  --color-silver: var(--silver);
+  --color-silver-dim: var(--silver-dim);
+  --color-cherry: var(--cherry);
+  --color-cherry-bright: var(--cherry-bright);
+  --color-white: var(--white);
+  
+  /* Semantic Variables */
+  --color-bg-primary: var(--bg-primary);
+  --color-bg-secondary: var(--bg-secondary);
+  --color-bg-header: var(--bg-header);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-border-primary: var(--border-primary);
+  --color-border-light: var(--border-light);
+
+  --font-body: var(--font-geist-sans);
+  --font-display: var(--font-bricolage);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  transition: background-color 700ms cubic-bezier(0.16, 1, 0.3, 1), color 700ms cubic-bezier(0.16, 1, 0.3, 1);
+  font-family: var(--font-body), system-ui, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.7;
+}
+
+::selection {
+  background: var(--blue-jeans);
+  color: var(--white);
+}
+
+/* Focus ring — sky blue for keyboard users, hidden for mouse */
+:focus-visible {
+  outline: 2px solid var(--sky);
+  outline-offset: 2px;
+}
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--sky);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Decisive ease */
+.ease-decisive {
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Scrollbar hiding */
+.scrollbar-hide::-webkit-scrollbar { display: none; }
+.scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* ── Keyframes ── */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes slide-right {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.anim-fade-up { animation: fade-up 700ms cubic-bezier(0.16,1,0.3,1) both; }
+.anim-fade-up-d1 { animation: fade-up 700ms cubic-bezier(0.16,1,0.3,1) 120ms both; }
+.anim-fade-up-d2 { animation: fade-up 700ms cubic-bezier(0.16,1,0.3,1) 240ms both; }
+.anim-slide-right { animation: slide-right 400ms cubic-bezier(0.16,1,0.3,1) both; }
+.anim-fade-in { animation: fade-in 500ms ease both; }
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ── Overdrive Textures ── */
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+.animate-marquee {
+  animation: marquee 60s linear infinite;
 }
